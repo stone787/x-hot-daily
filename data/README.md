@@ -1,6 +1,6 @@
 # 数据说明
 
-都是 CSV（UTF-8 带 BOM），Excel、飞书表格、Numbers 直接打开就行。时间带时区：`picked_at`、`checked_at` 是北京时间，`created_at`、`posted_at` 是 UTC。
+都是 CSV（UTF-8 带 BOM），Excel、WPS、Numbers 直接打开就行。时间带时区：`picked_at`、`checked_at` 是北京时间，`created_at`、`posted_at` 是 UTC。
 
 ## picks.csv：挑了哪些
 

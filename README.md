@@ -21,7 +21,7 @@
 
 ## 数据
 
-都在 [data/](data/)，CSV，Excel 和飞书表格能直接打开，字段说明见 [data/README.md](data/README.md)：
+都在 [data/](data/)，CSV，Excel、WPS 能直接打开，字段说明见 [data/README.md](data/README.md)：
 
 - `picks.csv`：每挑一条记一行，带挑的那一刻的浏览、赞、评论、转发、引用、收藏，作者粉丝，发出多久了
 - `checks.csv`：挑完 6 小时、24 小时各回头看一次，`growth` 是浏览涨了几倍
