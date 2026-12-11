@@ -1,6 +1,6 @@
 # 数据说明
 
-都是 CSV（UTF-8 带 BOM），Excel、WPS、Numbers 直接打开就行。时间带时区：`picked_at`、`checked_at` 是北京时间，`created_at`、`posted_at` 是 UTC。
+都是 CSV（UTF-8 带 BOM），Excel、WPS、Numbers 直接打开就行。时间带时区：`picked_at` 是北京时间，`posted_at` 是 UTC。
 
 ## picks.csv：挑了哪些
 
@@ -13,12 +13,11 @@
 | kind | 哪一档：推荐 5 条（近 24 小时按浏览）、起飞榜（发出不到 6 小时、涨得最快）、当天总结；早期还有刷屏 5 条 |
 | rank | 这一档里排第几 |
 | post_id / url | 原帖 |
-| author / name | 作者的 @用户名 / 显示的名字 |
-| followers | 作者粉丝数 |
-| created_at | 原帖发出时间 |
-| age_hours | 挑的时候，原帖发出几个小时了 |
 | title | 我自己写的一句话，不是原文 |
-| views / likes / replies / retweets / quotes / bookmarks | 挑的那一刻的浏览、赞、评论、转发、引用、收藏 |
+| age_hours | 挑的时候，原帖发出几个小时了 |
+| fans_tier | 挑的时候作者粉丝在哪一档：1万以下、1万到10万、10万以上 |
+
+原帖的浏览、赞、评论这些原始数字和作者资料，2026-12-11 起不再放进仓库，点链接去 X 上看。
 
 ## checks.csv：挑完之后怎么样了
 
@@ -27,8 +26,7 @@
 | 字段 | 意思 |
 |---|---|
 | target_hours | 计划几小时后看（6 或 24） |
-| checked_at / hours_after_pick | 实际什么时候看的、挑完过了多久 |
-| views 到 bookmarks | 那时候的数 |
+| hours_after_pick | 实际是挑完多久看的 |
 | growth | 那时候的浏览是挑的时候的几倍 |
 
 ## our_posts.csv：我自己号上发的
@@ -42,6 +40,5 @@
 
 ## 怎么用
 
-- 想看「什么样的帖子挑完还会接着涨」：picks.csv 和 checks.csv 按 `post_id` 连起来，看 `growth` 跟 `age_hours`、`followers`、`time` 的关系
-- 想找选题：picks.csv 按 `bookmarks` 排，收藏多的一般是干货
+- 想看「什么样的帖子挑完还会接着涨」：picks.csv 和 checks.csv 按 `post_id` 连起来，看 `growth` 跟 `age_hours`、`fans_tier`、`time` 的关系
 - 跑一下现成的：`python3 tools/summary.py`（只用 Python 标准库）

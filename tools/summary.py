@@ -37,8 +37,7 @@ def age(p):
 
 
 def fans(p):
-    n = int(float(p["followers"] or 0))
-    return "粉丝不到 1 万" if n < 10000 else "1 万到 10 万" if n < 100000 else "10 万以上"
+    return "作者粉丝" + p["fans_tier"] if p.get("fans_tier") else "作者粉丝不知道"
 
 
 gs = [g for _, g in rows]
